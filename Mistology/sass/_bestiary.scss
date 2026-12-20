@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Bestiary — creature cards and legend
+   ========================================================================== */
+
+.beast-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  margin-bottom: 1.5rem;
+  font-family: $font-display;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.beast-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+}
+
+.beast-legend__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+}
+
+.beast-legend__dot--emerald,
+.beast-card--emerald {
+  --danger: oklch(0.765 0.177 163.223);
+}
+
+.beast-legend__dot--amber,
+.beast-card--amber {
+  --danger: oklch(0.828 0.189 84.429);
+}
+
+.beast-legend__dot--red,
+.beast-card--red {
+  --danger: oklch(0.704 0.191 22.216);
+}
+
+.beast-legend__dot--emerald,
+.beast-legend__dot--amber,
+.beast-legend__dot--red {
+  background: var(--danger);
+}
+
+.bestiary {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 0 1rem 6rem;
+}
+
+.bestiary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.beast-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  transition: border-color 0.4s ease;
+}
+
+.beast-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+.beast-card__media {
+  position: relative;
+  height: 13rem;
+  overflow: hidden;
+}
+
+.beast-card__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.beast-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.beast-card:hover .beast-card__image {
+  transform: scale(1.05);
+}
+
+.beast-card__media-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--card),
+    color-mix(in oklab, var(--card) 30%, transparent),
+    transparent
+  );
+}
+
+.beast-card__danger {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--danger) 40%, transparent);
+  border-radius: 0.25rem;
+  background: color-mix(in oklab, var(--danger) 10%, transparent);
+  color: var(--danger);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.beast-card__habitat {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.beast-card__body {
+  padding: 1rem;
+}
+
+.beast-card__name {
+  margin-bottom: 0.25rem;
+  color: var(--foreground);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.beast-card:hover .beast-card__name {
+  color: var(--primary);
+}
+
+.beast-card__appearance {
+  margin-bottom: 0.5rem;
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.2rem;
+}
+
+.beast-card__location {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+@media (min-width: 640px) {
+  .bestiary {
+    padding-inline: 2rem;
+  }
+
+  .bestiary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .bestiary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

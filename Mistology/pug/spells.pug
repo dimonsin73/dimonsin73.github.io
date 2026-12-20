@@ -1,0 +1,51 @@
+extends layout.pug
+include partials/mixins.pug
+
+block content
+  +pageHero(data.eyebrow, data.title, data.description, data.background, "page-hero--spells", "")
+
+  //- Дысклеймер
+  div.spell-disclaimer
+    div.spell-disclaimer__box
+      p.spell-disclaimer__text= data.disclaimer
+
+  +filterBar(data.filters, "spells", "lg", "")
+
+  section.spells
+    h2.sr-only Спіс замоў
+    div(id="spells-list" data-filter-target="spells" class="spell-list")
+      each item in data['items']
+        div(
+          class="accordion spell-card reveal"
+          data-filter-item=item.category
+        )
+          button(
+            type="button"
+            class="accordion__trigger spell-card__trigger"
+            aria-expanded="false"
+          )
+            div.spell-card__head
+              div.spell-card__meta
+                span(class="spell-card__badge spell-card__badge--#{item.color}")= item.categoryLabel
+                span.spell-card__origin 📍 #{item.origin}
+              h3(class="accordion__title spell-card__title")= item.title
+              p.spell-card__purpose= item.purpose
+            div(class="accordion__chevron spell-card__chevron" aria-hidden="true") ▼
+
+          div.accordion__body
+            div.accordion__inner
+              div.spell-card__content
+                +divider(data.labels.text, "", "h4")
+
+                div.spell-text
+                  pre.spell-text__body= item.text
+
+                div.spell-card__grid
+                  if item.instructions
+                    div(class="spell-note spell-note--usage")
+                      p.spell-note__label= data.labels.usage
+                      p.spell-note__text= item.instructions
+                  if item.warning
+                    div(class="spell-note spell-note--warning")
+                      p.spell-note__label= data.labels.warning
+                      p.spell-note__text= item.warning

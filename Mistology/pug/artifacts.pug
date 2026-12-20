@@ -1,0 +1,86 @@
+extends layout.pug
+include partials/mixins.pug
+
+block content
+  +pageHero(data.eyebrow, data.title, data.description, None, "page-hero--artifacts", "")
+
+  +divider(data.ornament.label, "divider--mid")
+
+  section.ornament-section
+    p.ornament-section__hint= data.ornament.hint
+
+    div.ornament
+      div.ornament__stage
+        div(
+          class="ornament__backdrop"
+          style="--bg-sm: url('/#{imageVariant(data.background, 'sm')}'); --bg-md: url('/#{imageVariant(data.background, 'md')}'); --bg-lg: url('/#{imageVariant(data.background, 'lg')}');"
+        )
+        div.ornament__fade
+        div.ornament__map
+          each sym in data.ornament.symbols
+            button(
+              type="button"
+              class="ornament__node"
+              style="left: #{sym.x}%; top: #{sym.y}%;"
+              data-symbol=sym.id
+              aria-label="#{sym.name}: #{sym.meaning}"
+            )
+              div.ornament__dot
+                span(aria-hidden="true")= sym.symbol
+          svg(class="ornament__lines" aria-hidden="true")
+            line(x1="20%" y1="25%" x2="50%" y2="60%" stroke="oklch(0.72 0.18 52)" stroke-width="1" stroke-dasharray="4,4")
+            line(x1="50%" y1="60%" x2="80%" y2="25%" stroke="oklch(0.72 0.18 52)" stroke-width="1" stroke-dasharray="4,4")
+            line(x1="80%" y1="25%" x2="65%" y2="40%" stroke="oklch(0.72 0.18 52)" stroke-width="1" stroke-dasharray="4,4")
+            line(x1="65%" y1="40%" x2="35%" y2="75%" stroke="oklch(0.72 0.18 52)" stroke-width="1" stroke-dasharray="4,4")
+
+      div.ornament__panel-wrap
+        div(id="ornament-panel" class="ornament-panel")
+          div.ornament-panel__placeholder
+            div(class="ornament-panel__placeholder-symbol" aria-hidden="true")= data.ornament.placeholderSymbol
+            p.ornament-panel__placeholder-text= data.ornament.placeholder
+
+    div.ornament__legend
+      each sym in data.ornament.symbols
+        div.ornament__legend-item
+          span(class="ornament__legend-symbol" aria-hidden="true")= sym.symbol
+          | #{sym.name}
+
+  +divider(data.costumeLabel, "divider--mid")
+
+  section.costumes
+    div(id="costume-list" class="costume-list")
+      each c in data.costumes
+        div(class="accordion accordion--costume reveal")
+          div(
+            class="accordion__trigger costume-card__trigger"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+          )
+            div(class="costume-card__icon" aria-hidden="true")= c.icon
+            div.costume-card__titles
+              div.costume-card__head
+                h3.costume-card__name= c.name
+                span.costume-card__region= c.region
+              p.costume-card__summary= c.description
+          div.accordion__body
+            div.accordion__inner
+              div.costume-card__content
+                p.costume-card__desc= c.description
+                div.costume-card__details
+                  each detail in c.details
+                    span.costume-card__detail= detail
+
+  +divider(data.sacralLabel, "divider--mid")
+
+  section.sacral
+    div.sacral-grid
+      each s in data.sacral
+        div(class="sacral-card reveal")
+          div(class="sacral-card__icon" aria-hidden="true")= s.icon
+          p.sacral-card__era= s.era
+          h3.sacral-card__name= s.name
+          p.sacral-card__desc= s.description
+          div.sacral-card__found
+            span(class="sacral-card__pin" aria-hidden="true") 📍
+            span.sacral-card__found-text= s.found

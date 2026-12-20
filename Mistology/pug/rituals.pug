@@ -1,0 +1,61 @@
+extends layout.pug
+include partials/mixins.pug
+
+block content
+  div(class="page-hero page-hero--rituals")
+    div.page-hero__overlay
+    div(class="page-hero__content fade-up")
+      p.page-hero__eyebrow
+        +runePair(data.eyebrow)
+      h1.page-hero__title= data.title
+      p.page-hero__desc= data.description
+
+  section.ritual-wheel-section
+    div.ritual-wheel
+      div.ritual-wheel__ring
+      div(class="ritual-wheel__ring ritual-wheel__ring--inner")
+      div.ritual-wheel__center
+        div.ritual-wheel__center-symbol
+          span(class="ritual-wheel__center-icon" aria-hidden="true")= data.wheel.center
+
+      each season in data.wheel.seasonLabels
+        div(
+          class="ritual-wheel__season"
+          style="left: #{season.x}%; top: #{season.y}%;"
+        )= season.label
+
+      each node in data.wheelNodes
+        button(
+          type="button"
+          class="ritual-wheel__node"
+          style="left: #{node.x}%; top: #{node.y}%; --node-color: #{node.color};"
+          data-ritual=node.id
+          data-wheel-node
+          aria-label="#{node.name} — падрабязна"
+        )
+          div.ritual-wheel__dot
+            span(aria-hidden="true")= node.icon
+          span.ritual-wheel__label= node.name
+
+    p.ritual-wheel__hint= data.hint
+
+  //- Сюды JS вставляет панель падрабязнасцей
+  div(id="ritual-detail")
+
+  +divider(data.sectionLabel, "divider--narrow")
+
+  section.ritual-list
+    div.ritual-grid
+      each item in data['items']
+        div(
+          class="ritual-card reveal"
+          role="button"
+          tabindex="0"
+          data-ritual=item.id
+        )
+          div.ritual-card__head
+            span(class="ritual-card__icon" aria-hidden="true")= item.icon
+            div
+              p.ritual-card__month= item.month
+              h3.ritual-card__name= item.name
+          p.ritual-card__desc= item.description

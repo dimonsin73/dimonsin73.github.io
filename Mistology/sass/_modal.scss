@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Modals — god and bestiary detail dialogs (injected by JS)
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: color-mix(in oklab, var(--background) 85%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: modal-fade 0.22s ease;
+}
+
+.modal {
+  width: 100%;
+  max-width: 42rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  background: var(--card);
+  animation: modal-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal__media {
+  position: relative;
+  height: 42rem;
+  overflow: hidden;
+}
+
+.modal__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.modal__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal__media-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--card),
+    color-mix(in oklab, var(--card) 30%, transparent),
+    transparent
+  );
+}
+
+.modal__media-fade--beast {
+  background: linear-gradient(to top, var(--card), transparent);
+}
+
+.modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.modal__close:hover {
+  color: var(--foreground);
+}
+
+.modal__caption {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1rem;
+  left: 1.5rem;
+}
+
+.modal__caption--left {
+  right: auto;
+}
+
+.modal__badges {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal__danger {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--danger) 40%, transparent);
+  border-radius: 0.25rem;
+  background: color-mix(in oklab, var(--danger) 10%, transparent);
+  color: var(--danger);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.modal__danger--emerald {
+  --danger: oklch(0.765 0.177 163.223);
+}
+
+.modal__danger--amber {
+  --danger: oklch(0.828 0.189 84.429);
+}
+
+.modal__danger--red {
+  --danger: oklch(0.704 0.191 22.216);
+}
+
+.modal__habitat-badge {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.modal__domain {
+  margin-bottom: 0.5rem;
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.modal__title {
+  color: var(--foreground);
+  font-family: $font-display;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: calc(10 / 9);
+}
+
+.modal__body {
+  padding: 1.5rem;
+}
+
+.modal__desc {
+  margin-bottom: 1.5rem;
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+.modal__attributes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal__attribute {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--foreground);
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+}
+
+.modal__bullet {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.modal__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+}
+
+.modal__fact--wide {
+  grid-column: span 2;
+}
+
+.modal__fact-label {
+  margin-bottom: 0.25rem;
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.modal__fact-value {
+  color: var(--foreground);
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+}
+
+.modal__appearance {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 2px solid color-mix(in oklab, var(--primary) 40%, transparent);
+  background: color-mix(in oklab, var(--primary) 5%, transparent);
+}
+
+.modal__appearance-label {
+  margin-bottom: 0.25rem;
+  color: color-mix(in oklab, var(--primary) 60%, transparent);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.modal__appearance-text {
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.5rem;
+}
+
+.modal__traits {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal__trait {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  background: color-mix(in oklab, var(--muted) 15%, transparent);
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+}
+
+.modal__trait-bullet {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--primary);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.modal__avert {
+  padding: 1.25rem;
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+  background: color-mix(in oklab, var(--accent) 15%, transparent);
+}
+
+.modal__avert-text {
+  color: var(--foreground);
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+.modal__habitat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: calc(10 / 7);
+}
+
+.modal__habitat-value {
+  font-family: $font-display;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+@media (min-width: 640px) {
+  .modal__title {
+    font-size: 3rem;
+    line-height: 1;
+  }
+
+  .modal__body {
+    padding: 0.5rem 1.5rem 1.5rem;
+  }
+
+  .modal__attributes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modal__traits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,537 @@
+/* ==========================================================================
+   Home page
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+.home-hero {
+  position: relative;
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.home-hero__bg {
+  position: absolute;
+  inset: 0;
+  @include responsive-background;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.home-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+}
+
+.home-hero__fade-top,
+.home-hero__fade-bottom {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 8rem;
+  pointer-events: none;
+}
+
+.home-hero__fade-top {
+  top: 0;
+  background: linear-gradient(to bottom, var(--background), transparent);
+}
+
+.home-hero__fade-bottom {
+  bottom: 0;
+  height: 16rem;
+  background: linear-gradient(to top, var(--background), transparent);
+}
+
+.home-hero__embers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-hero__ember {
+  position: absolute;
+  bottom: 30%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    oklch(0.85 0.22 55),
+    oklch(0.65 0.2 35)
+  );
+  box-shadow: 0 0 12px oklch(0.72 0.18 52 / 0.8);
+  opacity: 0;
+  animation: ember-rise var(--ember-duration, 9s) linear infinite;
+  animation-delay: var(--ember-delay, 0s);
+}
+
+.home-hero__content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+.home-hero__fire {
+  position: relative;
+  width: 6rem;
+  height: 10.5rem;
+  margin-inline: auto;
+  margin-bottom: 1.25rem;
+}
+
+.home-hero__glow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 9rem;
+  height: 4.5rem;
+  border-radius: 9999px;
+  background: oklch(0.65 0.22 45 / 0.5);
+  filter: blur(64px);
+  transform: translateX(-50%);
+}
+
+.home-hero__flame {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  border-radius: 9999px;
+  transform-origin: 50% 100%;
+  translate: -50% 0;
+  animation: flame-flicker 3.4s ease-in-out infinite alternate;
+}
+
+.home-hero__flame--1 {
+  width: 45px;
+  height: 74px;
+  background: radial-gradient(
+    at center bottom,
+    oklch(0.92 0.18 60),
+    oklch(0.65 0.22 40),
+    transparent
+  );
+}
+
+.home-hero__flame--2 {
+  width: 36px;
+  height: 81px;
+  background: radial-gradient(
+    at center bottom,
+    oklch(0.92 0.18 70),
+    oklch(0.65 0.22 45),
+    transparent
+  );
+  animation-duration: 2.6s;
+  animation-delay: -0.6s;
+}
+
+.home-hero__flame--3 {
+  width: 27px;
+  height: 109px;
+  background: radial-gradient(
+    at center bottom,
+    oklch(0.92 0.18 80),
+    oklch(0.65 0.22 50),
+    transparent
+  );
+  animation-duration: 3.1s;
+  animation-delay: -1.3s;
+}
+
+.home-hero__fire-base {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 6.75rem;
+  height: 1.125rem;
+  border-radius: 0.25rem;
+  background: oklch(0.12 0.02 30);
+  transform: translateX(-50%);
+}
+
+.home-hero__intro {
+  margin-bottom: 1rem;
+}
+
+.home-hero__eyebrow {
+  margin-bottom: 1rem;
+  color: color-mix(in oklab, var(--primary) 70%, transparent);
+  font-family: $font-display;
+  font-size: 0.6875rem;
+  letter-spacing: 0.4em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.home-hero__title {
+  color: var(--foreground);
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.home-hero__title-accent {
+  color: var(--primary);
+}
+
+.home-hero__desc {
+  max-width: 42rem;
+  margin-bottom: 2.5rem;
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.home-hero__scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+  transform: translateX(-50%);
+}
+
+.home-hero__scroll-hint {
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.home-hero__scroll-line {
+  width: 1px;
+  height: 2rem;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--primary) 60%, transparent),
+    transparent
+  );
+  transform-origin: top;
+  animation: scroll-hint 2.2s ease-in-out infinite;
+}
+
+@media (min-width: 640px) {
+  .home-hero__fire {
+    width: 8rem;
+    height: 14rem;
+    margin-bottom: 2rem;
+  }
+
+  .home-hero__glow {
+    width: 12rem;
+    height: 6rem;
+  }
+
+  .home-hero__flame--1 {
+    width: 60px;
+    height: 98px;
+  }
+
+  .home-hero__flame--2 {
+    width: 48px;
+    height: 108px;
+  }
+
+  .home-hero__flame--3 {
+    width: 36px;
+    height: 145px;
+  }
+
+  .home-hero__fire-base {
+    width: 9rem;
+    height: 1.5rem;
+  }
+
+  .home-hero__eyebrow {
+    font-size: 0.75rem;
+  }
+
+  .home-hero__title {
+    font-size: 3.75rem;
+  }
+
+  .home-hero__desc {
+    font-size: 1.25rem;
+    line-height: 1.625;
+  }
+
+  .home-hero__actions {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-hero__title {
+    font-size: 4.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   About
+   -------------------------------------------------------------------------- */
+.about {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.about__eyebrow {
+  margin-bottom: 1.5rem;
+  color: color-mix(in oklab, var(--primary) 60%, transparent);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.about__title {
+  margin-bottom: 1.5rem;
+  color: var(--foreground);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.about__text {
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+.about__text + .about__text {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .about {
+    padding-inline: 2rem;
+  }
+
+  .about__title {
+    font-size: 2.25rem;
+    line-height: calc(10 / 9);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Section cards
+   -------------------------------------------------------------------------- */
+.sections {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 3rem 1rem 6rem;
+}
+
+.sections__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.section-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: border-color 0.5s ease;
+}
+
+.section-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+.section-card__glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom right,
+    transparent,
+    transparent
+  );
+  transition: background 0.5s ease;
+}
+
+.section-card:hover .section-card__glow {
+  background: linear-gradient(
+    to bottom right,
+    color-mix(in oklab, var(--primary) 5%, transparent),
+    transparent
+  );
+}
+
+.section-card__content {
+  position: relative;
+}
+
+.section-card__icon {
+  margin-bottom: 1rem;
+  font-size: 2.25rem;
+  line-height: calc(10 / 9);
+}
+
+.section-card__subtitle {
+  margin-bottom: 0.25rem;
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.section-card__title {
+  margin-bottom: 0.75rem;
+  color: var(--foreground);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2rem;
+  transition: color 0.3s ease;
+}
+
+.section-card:hover .section-card__title {
+  color: var(--primary);
+}
+
+.section-card__desc {
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+.section-card__more {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  color: color-mix(in oklab, var(--primary) 60%, transparent);
+  transition: color 0.3s ease;
+}
+
+.section-card:hover .section-card__more {
+  color: var(--primary);
+}
+
+.section-card__more-text {
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.section-card__more-arrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+@media (min-width: 640px) {
+  .sections {
+    padding-inline: 1.5rem;
+  }
+
+  .sections__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .sections {
+    padding-inline: 2rem;
+  }
+
+  .sections__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes flame-flicker {
+  0% {
+    transform: scaleY(0.94) scaleX(1.04);
+  }
+
+  50% {
+    transform: scaleY(1.06) scaleX(0.97);
+  }
+
+  100% {
+    transform: scaleY(0.98) scaleX(1.02);
+  }
+}
+
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+
+  12% {
+    opacity: var(--ember-opacity, 0.9);
+  }
+
+  70% {
+    opacity: var(--ember-opacity, 0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ember-drift, 20px), -70vh, 0) scale(1);
+  }
+}
+
+@keyframes scroll-hint {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scaleY(0.35);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__flame,
+  .home-hero__ember,
+  .home-hero__scroll-line {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

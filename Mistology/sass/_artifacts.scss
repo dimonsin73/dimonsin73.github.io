@@ -1,0 +1,397 @@
+/* ==========================================================================
+   Artifacts — ornament map, costumes and sacral objects
+   ========================================================================== */
+
+.ornament-section {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0 1rem 4rem;
+}
+
+.ornament-section__hint {
+  margin-bottom: 2rem;
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.ornament {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.ornament__stage {
+  position: relative;
+  min-height: 320px;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.ornament__backdrop {
+  position: absolute;
+  inset: 0;
+  @include responsive-background;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.ornament__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom right,
+    color-mix(in oklab, var(--card) 80%, transparent),
+    color-mix(in oklab, var(--card) 60%, transparent)
+  );
+}
+
+.ornament__map {
+  position: relative;
+  height: 280px;
+}
+
+.ornament__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.ornament__node {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s ease;
+}
+
+.ornament__node[data-active="true"] {
+  z-index: 2;
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+.ornament__dot {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 80%, transparent);
+  color: var(--muted-foreground);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.ornament__node[data-active="true"] .ornament__dot {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 20%, transparent);
+  color: var(--primary);
+  box-shadow: 0 0 16px color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+.ornament__panel-wrap {
+  display: flex;
+  width: 100%;
+  min-height: 280px;
+  align-items: center;
+}
+
+.ornament-panel {
+  width: 100%;
+}
+
+.ornament-panel__placeholder {
+  width: 100%;
+  padding: 2rem;
+  border: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  background: var(--card);
+  text-align: center;
+}
+
+.ornament-panel__placeholder-symbol {
+  margin-bottom: 1rem;
+  color: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+  font-size: 2.25rem;
+  line-height: calc(10 / 9);
+}
+
+.ornament-panel__placeholder-text {
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+}
+
+.ornament__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.ornament__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.ornament__legend-symbol {
+  color: var(--primary);
+}
+
+.ornament-panel__content {
+  width: 100%;
+  padding: 2rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
+  background: var(--card);
+  text-align: center;
+}
+
+.ornament-panel__symbol {
+  margin-bottom: 1rem;
+  color: var(--primary);
+  font-size: 3.75rem;
+  line-height: 1;
+  text-shadow: 0 0 20px
+    color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+.ornament-panel__title {
+  margin-bottom: 0.75rem;
+  color: var(--foreground);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ornament-panel__meaning {
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+/* --------------------------------------------------------------------------
+   Costumes
+   -------------------------------------------------------------------------- */
+.costumes {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0 1rem 4rem;
+}
+
+.costume-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.accordion--costume {
+  cursor: pointer;
+}
+
+.accordion--costume[data-open="true"] {
+  border-color: color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+.costume-card__trigger {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.costume-card__icon {
+  font-size: 2.25rem;
+  line-height: calc(10 / 9);
+}
+
+.costume-card__titles {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.costume-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.costume-card__name {
+  color: var(--foreground);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+}
+
+.costume-card__region {
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.costume-card__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.costume-card__content {
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+}
+
+.costume-card__desc {
+  margin-bottom: 1rem;
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.costume-card__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.costume-card__detail {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+  background: color-mix(in oklab, var(--muted) 30%, transparent);
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Sacral objects
+   -------------------------------------------------------------------------- */
+.sacral {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0 1rem 6rem;
+}
+
+.sacral-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.sacral-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: border-color 0.4s ease;
+}
+
+.sacral-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 30%, transparent);
+}
+
+.sacral-card__icon {
+  margin-bottom: 1rem;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.sacral-card__era {
+  margin-bottom: 0.25rem;
+  color: color-mix(in oklab, var(--primary) 50%, transparent);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.sacral-card__name {
+  margin-bottom: 0.75rem;
+  color: var(--foreground);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sacral-card__desc {
+  margin-bottom: 1rem;
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+.sacral-card__found {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.sacral-card__pin {
+  color: var(--primary);
+}
+
+.sacral-card__found-text {
+  font-family: $font-display;
+}
+
+@media (min-width: 640px) {
+  .ornament-section,
+  .costumes,
+  .sacral {
+    padding-inline: 2rem;
+  }
+
+  .costume-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sacral-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ornament {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,3095 @@
+@charset "UTF-8";
+/* ==========================================================================
+   Міфічная Беларусь — main stylesheet
+   --------------------------------------------------------------------------
+   Сборка: python build.py  (libsass компилирует этот файл в css/main.css)
+   Архитектура: BEM-классы + CSS custom properties из _tokens.scss.
+   ========================================================================== */
+/* ==========================================================================
+   Fonts — Cinzel (display) / Crimson Text (body)
+   Local copies: fonts/*.woff2 (modern) + fonts/*.woff (fallback)
+   Latin and Latin-extended subsets only, exactly as on the original site.
+   ========================================================================== */
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/cinzel-400-latin-ext.woff2") format("woff2"), url("../fonts/cinzel-400-latin-ext.woff") format("woff");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/cinzel-400-latin.woff2") format("woff2"), url("../fonts/cinzel-400-latin.woff") format("woff");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/cinzel-700-latin-ext.woff2") format("woff2"), url("../fonts/cinzel-700-latin-ext.woff") format("woff");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/cinzel-700-latin.woff2") format("woff2"), url("../fonts/cinzel-700-latin.woff") format("woff");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Crimson Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/crimson-400-latin-ext.woff2") format("woff2"), url("../fonts/crimson-400-latin-ext.woff") format("woff");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Crimson Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/crimson-400-latin.woff2") format("woff2"), url("../fonts/crimson-400-latin.woff") format("woff");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Crimson Text";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/crimson-400-italic-latin-ext.woff2") format("woff2"), url("../fonts/crimson-400-italic-latin-ext.woff") format("woff");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Crimson Text";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/crimson-400-italic-latin.woff2") format("woff2"), url("../fonts/crimson-400-italic-latin.woff") format("woff");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Crimson Text";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/crimson-600-latin-ext.woff2") format("woff2"), url("../fonts/crimson-600-latin-ext.woff") format("woff");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Crimson Text";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/crimson-600-latin.woff2") format("woff2"), url("../fonts/crimson-600-latin.woff") format("woff");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ==========================================================================
+   Theme tokens
+   --------------------------------------------------------------------------
+   Это единственный файл, который нужно править, чтобы перекрасить сайт:
+   фон, текст, карточки, акцент (охра/янтарь), границы, радиусы.
+
+   Все значения — CSS custom properties, поэтому их можно менять и в
+   браузере через DevTools. Значения в формате OKLCH.
+   ========================================================================== */
+:root,
+.dark {
+  --radius: 0.5rem;
+  /* Базовые поверхности */
+  --background: oklch(9% 0.015 250);
+  --foreground: oklch(92% 0.02 70);
+  --card: oklch(12% 0.018 255);
+  --card-foreground: oklch(92% 0.02 70);
+  --popover: oklch(11% 0.018 255);
+  --popover-foreground: oklch(92% 0.02 70);
+  /* Акцент — огонь, золото, охра */
+  --primary: oklch(72% 0.18 52);
+  --primary-foreground: oklch(9% 0.015 250);
+  --secondary: oklch(16% 0.02 255);
+  --secondary-foreground: oklch(85% 0.04 70);
+  --muted: oklch(15% 0.02 255);
+  --muted-foreground: oklch(58% 0.04 240);
+  /* Природный (зелёный) акцент — «сакральное» */
+  --accent: oklch(22% 0.05 140);
+  --accent-foreground: oklch(85% 0.08 140);
+  --destructive: oklch(62% 0.22 25);
+  --border: oklch(22% 0.03 255);
+  --input: oklch(18% 0.025 255);
+  --ring: oklch(72% 0.18 52);
+  /* Графики (на будущее) */
+  --chart-1: oklch(72% 0.18 52);
+  --chart-2: oklch(55% 0.14 140);
+  --chart-3: oklch(45% 0.12 255);
+  --chart-4: oklch(65% 0.15 30);
+  --chart-5: oklch(60% 0.13 200);
+  /* Сайдбар (служебное) */
+  --sidebar: oklch(10% 0.018 255);
+  --sidebar-foreground: oklch(85% 0.03 70);
+  --sidebar-primary: oklch(72% 0.18 52);
+  --sidebar-primary-foreground: oklch(9% 0.015 250);
+  --sidebar-accent: oklch(18% 0.03 255);
+  --sidebar-accent-foreground: oklch(85% 0.04 70);
+  --sidebar-border: oklch(20% 0.03 255);
+  --sidebar-ring: oklch(72% 0.18 52);
+}
+
+/* ==========================================================================
+   Base — сброс, типографика и глобальные правила
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--border);
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+pre {
+  margin: 0;
+  font-family: inherit;
+  white-space: pre-wrap;
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+body[data-modal-open="true"] {
+  overflow: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Тонкий тёмный скролбар */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #010305;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c2f46;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f97d14;
+}
+
+/* ==========================================================================
+   Layout — каркас страницы и контейнеры
+   ========================================================================== */
+.site {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.site__main {
+  flex: 1 1 auto;
+}
+
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.container--header {
+  padding-inline: 1rem;
+}
+
+.container--wide {
+  max-width: 80rem;
+}
+
+.container--mid {
+  max-width: 64rem;
+}
+
+.container--narrow {
+  max-width: 56rem;
+}
+
+.container--text {
+  max-width: 48rem;
+}
+
+.container--prose {
+  max-width: 42rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 1.5rem;
+  }
+  .container--header {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 2rem;
+  }
+  .container--header {
+    padding-inline: 2rem;
+  }
+}
+
+/* ==========================================================================
+   Shared components — кнопки, разделители, hero, фильтры, аккордеоны
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.button {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.button--primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+}
+
+.button--primary:hover {
+  background: color-mix(in oklab, var(--primary) 80%, transparent);
+  box-shadow: 0 0 30px color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+.button--ghost {
+  border: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.button--ghost:hover {
+  border-color: color-mix(in oklab, var(--primary) 60%, transparent);
+  color: var(--primary);
+}
+
+/* --------------------------------------------------------------------------
+   Divider with label
+   -------------------------------------------------------------------------- */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.divider__line {
+  flex: 1 1 0%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+.divider__line--right {
+  background: linear-gradient(to left, transparent, var(--border), transparent);
+}
+
+.divider__label {
+  padding-inline: 0.5rem;
+  color: var(--primary);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.3em;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.divider--narrow {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+.divider--mid {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Inner page hero
+   -------------------------------------------------------------------------- */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 8rem 1rem 4rem;
+  text-align: center;
+}
+
+.page-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg-sm, none);
+  background-position: center;
+  background-size: cover;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .page-hero__bg {
+    background-image: var(--bg-md, var(--bg-sm, none));
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-hero__bg {
+    background-image: var(--bg-lg, var(--bg-md, var(--bg-sm, none)));
+  }
+}
+
+.page-hero__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.page-hero__content {
+  position: relative;
+}
+
+.page-hero__eyebrow {
+  margin-bottom: 1rem;
+  color: color-mix(in oklab, var(--primary) 60%, transparent);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.6875rem;
+  letter-spacing: 0.4em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.page-hero__title {
+  margin-bottom: 1rem;
+  color: var(--foreground);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.page-hero__desc {
+  max-width: 42rem;
+  margin-inline: auto;
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.page-hero__desc--relaxed {
+  line-height: 1.5;
+}
+
+.page-hero--pantheon .page-hero__bg {
+  opacity: 0.1;
+}
+
+.page-hero--bestiary .page-hero__bg {
+  opacity: 0.08;
+}
+
+.page-hero--spells .page-hero__bg {
+  opacity: 0.05;
+}
+
+.page-hero--pantheon .page-hero__overlay {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--background) 80%, transparent), color-mix(in oklab, var(--background) 60%, transparent), var(--background));
+}
+
+.page-hero--bestiary .page-hero__overlay {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--background) 90%, transparent), color-mix(in oklab, var(--background) 70%, transparent), var(--background));
+}
+
+.page-hero--spells .page-hero__overlay {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--background) 90%, transparent), var(--background));
+}
+
+.page-hero--artifacts .page-hero__overlay {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--muted) 20%, transparent), transparent);
+}
+
+.page-hero--rituals .page-hero__overlay {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--primary) 5%, transparent), transparent);
+}
+
+@media (min-width: 640px) {
+  .page-hero__eyebrow {
+    font-size: 0.75rem;
+  }
+  .page-hero__title {
+    font-size: 3.75rem;
+  }
+  .page-hero__desc {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  .page-hero__desc--relaxed {
+    line-height: 1.625;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Filter bar
+   -------------------------------------------------------------------------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1rem 2.5rem;
+}
+
+.filter-bar--lg {
+  gap: 0.75rem;
+}
+
+.filter-bar--nowrap {
+  flex-wrap: nowrap;
+}
+
+.filter-bar__button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  line-height: 1rem;
+  text-transform: uppercase;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.filter-bar--lg .filter-bar__button {
+  padding: 0.5rem 1.25rem;
+  letter-spacing: 0.1em;
+}
+
+.filter-bar__button:hover {
+  color: var(--foreground);
+}
+
+.filter-bar__button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
+
+/* --------------------------------------------------------------------------
+   Accordion (spells / costumes)
+   -------------------------------------------------------------------------- */
+.accordion {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: border-color 0.4s ease, background-color 0.4s ease;
+}
+
+.accordion[data-open="true"] {
+  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+.accordion__trigger {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+}
+
+.accordion__title {
+  transition: color 0.3s ease;
+}
+
+.accordion[data-open="true"] .accordion__title {
+  color: var(--primary);
+}
+
+.accordion__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.accordion__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.accordion__body[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion__chevron {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.accordion[data-open="true"] .accordion__chevron {
+  transform: rotate(180deg);
+}
+
+.icon-close {
+  display: block;
+  flex-shrink: 0;
+}
+
+.rune-mark {
+  color: inherit;
+  font-family: Cinzel, ui-serif, Georgia, serif;
+}
+
+.rune-mark--brand {
+  color: var(--foreground);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Reveal-on-scroll
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Soft page entry
+   -------------------------------------------------------------------------- */
+.fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+.fade-up {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Site header
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  background: transparent;
+  transition: background-color 0.5s ease, border-color 0.5s ease, backdrop-filter 0.5s ease;
+}
+
+.site-header[data-scrolled="true"],
+.site-header[data-menu-open="true"] {
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 80rem;
+  height: 4rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-header__name {
+  display: block;
+  color: var(--primary);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.75rem;
+  text-transform: uppercase;
+}
+
+.site-header__nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.site-header__link {
+  position: relative;
+  padding: 0.5rem 1rem;
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.site-header__link:hover {
+  color: var(--foreground);
+}
+
+.site-header__link--active {
+  color: var(--primary);
+}
+
+.site-header__link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: color-mix(in oklab, var(--primary) 40%, transparent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.site-header__link:hover::after {
+  transform: scaleX(1);
+}
+
+.site-header__link--active::after {
+  background: var(--primary);
+  transform: scaleX(1);
+}
+
+.site-header__toggle {
+  display: block;
+  color: var(--muted-foreground);
+  transition: color 0.3s ease;
+}
+
+.site-header__toggle:hover {
+  color: var(--foreground);
+}
+
+.site-header__icon--close {
+  display: none;
+}
+
+.site-header[data-menu-open="true"] .site-header__icon--open {
+  display: none;
+}
+
+.site-header[data-menu-open="true"] .site-header__icon--close {
+  display: block;
+}
+
+.site-header__mobile-wrap {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.site-header__mobile {
+  max-height: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 95%, transparent);
+  opacity: 0;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: max-height 0.4s ease, opacity 0.25s ease;
+}
+
+.site-header[data-menu-open="true"] .site-header__mobile {
+  max-height: 24rem;
+  opacity: 1;
+}
+
+.site-header__mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.5rem;
+}
+
+.site-header__mobile-link {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.site-header__mobile-link:last-child {
+  border-bottom: 0;
+}
+
+.site-header__mobile-link--active {
+  color: var(--primary);
+}
+
+@media (min-width: 640px) {
+  .site-header__inner {
+    padding-inline: 1.5rem;
+  }
+  .site-header__mobile-wrap {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 920px) {
+  .site-header__nav {
+    display: flex;
+  }
+  .site-header__toggle,
+.site-header__mobile {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-header__inner {
+    padding-inline: 2rem;
+  }
+}
+
+/* ==========================================================================
+   Site footer
+   ========================================================================== */
+.site-footer {
+  margin-top: 5rem;
+  padding: 3rem 0;
+  border-top: 1px solid color-mix(in oklab, var(--border) 40%, transparent);
+  background: var(--background);
+}
+
+.site-footer__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.site-footer__brand-wrap {
+  text-align: center;
+}
+
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.site-footer__brand-name {
+  color: var(--primary);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 1.125rem;
+  letter-spacing: 0.1em;
+  line-height: 1.75rem;
+  text-transform: uppercase;
+}
+
+.site-footer__tagline {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.site-footer__link {
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.site-footer__link:hover {
+  color: var(--primary);
+}
+
+.site-footer__bottom {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .site-footer__top {
+    flex-direction: row;
+  }
+  .site-footer__brand-wrap {
+    text-align: left;
+  }
+  .site-footer__brand {
+    justify-content: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Home page
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+.home-hero {
+  position: relative;
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.home-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg-sm, none);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+@media (min-width: 640px) {
+  .home-hero__bg {
+    background-image: var(--bg-md, var(--bg-sm, none));
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-hero__bg {
+    background-image: var(--bg-lg, var(--bg-md, var(--bg-sm, none)));
+  }
+}
+
+.home-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+}
+
+.home-hero__fade-top,
+.home-hero__fade-bottom {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 8rem;
+  pointer-events: none;
+}
+
+.home-hero__fade-top {
+  top: 0;
+  background: linear-gradient(to bottom, var(--background), transparent);
+}
+
+.home-hero__fade-bottom {
+  bottom: 0;
+  height: 16rem;
+  background: linear-gradient(to top, var(--background), transparent);
+}
+
+.home-hero__embers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-hero__ember {
+  position: absolute;
+  bottom: 30%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, oklch(0.85 0.22 55), oklch(0.65 0.2 35));
+  box-shadow: 0 0 12px oklch(0.72 0.18 52/0.8);
+  opacity: 0;
+  animation: ember-rise var(--ember-duration, 9s) linear infinite;
+  animation-delay: var(--ember-delay, 0s);
+}
+
+.home-hero__content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+.home-hero__fire {
+  position: relative;
+  width: 6rem;
+  height: 10.5rem;
+  margin-inline: auto;
+  margin-bottom: 1.25rem;
+}
+
+.home-hero__glow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 9rem;
+  height: 4.5rem;
+  border-radius: 9999px;
+  background: oklch(0.65 0.22 45/0.5);
+  filter: blur(64px);
+  transform: translateX(-50%);
+}
+
+.home-hero__flame {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  border-radius: 9999px;
+  transform-origin: 50% 100%;
+  translate: -50% 0;
+  animation: flame-flicker 3.4s ease-in-out infinite alternate;
+}
+
+.home-hero__flame--1 {
+  width: 45px;
+  height: 74px;
+  background: radial-gradient(at center bottom, oklch(0.92 0.18 60), oklch(0.65 0.22 40), transparent);
+}
+
+.home-hero__flame--2 {
+  width: 36px;
+  height: 81px;
+  background: radial-gradient(at center bottom, oklch(0.92 0.18 70), oklch(0.65 0.22 45), transparent);
+  animation-duration: 2.6s;
+  animation-delay: -0.6s;
+}
+
+.home-hero__flame--3 {
+  width: 27px;
+  height: 109px;
+  background: radial-gradient(at center bottom, oklch(0.92 0.18 80), oklch(0.65 0.22 50), transparent);
+  animation-duration: 3.1s;
+  animation-delay: -1.3s;
+}
+
+.home-hero__fire-base {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 6.75rem;
+  height: 1.125rem;
+  border-radius: 0.25rem;
+  background: oklch(0.12 0.02 30);
+  transform: translateX(-50%);
+}
+
+.home-hero__intro {
+  margin-bottom: 1rem;
+}
+
+.home-hero__eyebrow {
+  margin-bottom: 1rem;
+  color: color-mix(in oklab, var(--primary) 70%, transparent);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.6875rem;
+  letter-spacing: 0.4em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.home-hero__title {
+  color: var(--foreground);
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.home-hero__title-accent {
+  color: var(--primary);
+}
+
+.home-hero__desc {
+  max-width: 42rem;
+  margin-bottom: 2.5rem;
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.home-hero__scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+  transform: translateX(-50%);
+}
+
+.home-hero__scroll-hint {
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.home-hero__scroll-line {
+  width: 1px;
+  height: 2rem;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--primary) 60%, transparent), transparent);
+  transform-origin: top;
+  animation: scroll-hint 2.2s ease-in-out infinite;
+}
+
+@media (min-width: 640px) {
+  .home-hero__fire {
+    width: 8rem;
+    height: 14rem;
+    margin-bottom: 2rem;
+  }
+  .home-hero__glow {
+    width: 12rem;
+    height: 6rem;
+  }
+  .home-hero__flame--1 {
+    width: 60px;
+    height: 98px;
+  }
+  .home-hero__flame--2 {
+    width: 48px;
+    height: 108px;
+  }
+  .home-hero__flame--3 {
+    width: 36px;
+    height: 145px;
+  }
+  .home-hero__fire-base {
+    width: 9rem;
+    height: 1.5rem;
+  }
+  .home-hero__eyebrow {
+    font-size: 0.75rem;
+  }
+  .home-hero__title {
+    font-size: 3.75rem;
+  }
+  .home-hero__desc {
+    font-size: 1.25rem;
+    line-height: 1.625;
+  }
+  .home-hero__actions {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-hero__title {
+    font-size: 4.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   About
+   -------------------------------------------------------------------------- */
+.about {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.about__eyebrow {
+  margin-bottom: 1.5rem;
+  color: color-mix(in oklab, var(--primary) 60%, transparent);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.about__title {
+  margin-bottom: 1.5rem;
+  color: var(--foreground);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.about__text {
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+.about__text + .about__text {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .about {
+    padding-inline: 2rem;
+  }
+  .about__title {
+    font-size: 2.25rem;
+    line-height: calc(10 / 9);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Section cards
+   -------------------------------------------------------------------------- */
+.sections {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 3rem 1rem 6rem;
+}
+
+.sections__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.section-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: border-color 0.5s ease;
+}
+
+.section-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+.section-card__glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, transparent, transparent);
+  transition: background 0.5s ease;
+}
+
+.section-card:hover .section-card__glow {
+  background: linear-gradient(to bottom right, color-mix(in oklab, var(--primary) 5%, transparent), transparent);
+}
+
+.section-card__content {
+  position: relative;
+}
+
+.section-card__icon {
+  margin-bottom: 1rem;
+  font-size: 2.25rem;
+  line-height: calc(10 / 9);
+}
+
+.section-card__subtitle {
+  margin-bottom: 0.25rem;
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.section-card__title {
+  margin-bottom: 0.75rem;
+  color: var(--foreground);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2rem;
+  transition: color 0.3s ease;
+}
+
+.section-card:hover .section-card__title {
+  color: var(--primary);
+}
+
+.section-card__desc {
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+.section-card__more {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  color: color-mix(in oklab, var(--primary) 60%, transparent);
+  transition: color 0.3s ease;
+}
+
+.section-card:hover .section-card__more {
+  color: var(--primary);
+}
+
+.section-card__more-text {
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.section-card__more-arrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+@media (min-width: 640px) {
+  .sections {
+    padding-inline: 1.5rem;
+  }
+  .sections__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .sections {
+    padding-inline: 2rem;
+  }
+  .sections__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes flame-flicker {
+  0% {
+    transform: scaleY(0.94) scaleX(1.04);
+  }
+  50% {
+    transform: scaleY(1.06) scaleX(0.97);
+  }
+  100% {
+    transform: scaleY(0.98) scaleX(1.02);
+  }
+}
+
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  12% {
+    opacity: var(--ember-opacity, 0.9);
+  }
+  70% {
+    opacity: var(--ember-opacity, 0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ember-drift, 20px), -70vh, 0) scale(1);
+  }
+}
+
+@keyframes scroll-hint {
+  0%,
+100% {
+    opacity: 0.4;
+    transform: scaleY(0.35);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__flame,
+.home-hero__ember,
+.home-hero__scroll-line {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Pantheon — god cards
+   ========================================================================== */
+.pantheon {
+  padding-bottom: 0;
+}
+
+.pantheon__group {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  padding-bottom: 6rem;
+}
+
+.pantheon-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.god-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  transition: border-color 0.5s ease;
+}
+
+.god-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+.god-card__media {
+  position: relative;
+  height: 16rem;
+  overflow: hidden;
+}
+
+.god-card__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.god-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.god-card:hover .god-card__image {
+  transform: scale(1.05);
+}
+
+.god-card__media-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--card), color-mix(in oklab, var(--card) 20%, transparent), transparent);
+}
+
+.god-card__body {
+  position: relative;
+  padding: 1.25rem;
+}
+
+.god-card__domain {
+  margin-bottom: 0.25rem;
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.god-card__name {
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2rem;
+  transition: color 0.3s ease;
+}
+
+.god-card:hover .god-card__name {
+  color: var(--primary);
+}
+
+.god-card__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.god-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.god-card__tag {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+  background: color-mix(in oklab, var(--muted) 20%, transparent);
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.god-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--primary);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  transition: color 0.3s ease;
+}
+
+.god-card:hover .god-card__more {
+  color: var(--primary);
+}
+
+@media (min-width: 640px) {
+  .pantheon__group {
+    padding-inline: 2rem;
+  }
+  .pantheon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .pantheon-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pantheon-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Bestiary — creature cards and legend
+   ========================================================================== */
+.beast-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  margin-bottom: 1.5rem;
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.beast-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+}
+
+.beast-legend__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+}
+
+.beast-legend__dot--emerald,
+.beast-card--emerald {
+  --danger: oklch(0.765 0.177 163.223);
+}
+
+.beast-legend__dot--amber,
+.beast-card--amber {
+  --danger: oklch(0.828 0.189 84.429);
+}
+
+.beast-legend__dot--red,
+.beast-card--red {
+  --danger: oklch(0.704 0.191 22.216);
+}
+
+.beast-legend__dot--emerald,
+.beast-legend__dot--amber,
+.beast-legend__dot--red {
+  background: var(--danger);
+}
+
+.bestiary {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 0 1rem 6rem;
+}
+
+.bestiary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.beast-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  transition: border-color 0.4s ease;
+}
+
+.beast-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+.beast-card__media {
+  position: relative;
+  height: 13rem;
+  overflow: hidden;
+}
+
+.beast-card__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.beast-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.beast-card:hover .beast-card__image {
+  transform: scale(1.05);
+}
+
+.beast-card__media-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--card), color-mix(in oklab, var(--card) 30%, transparent), transparent);
+}
+
+.beast-card__danger {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--danger) 40%, transparent);
+  border-radius: 0.25rem;
+  background: color-mix(in oklab, var(--danger) 10%, transparent);
+  color: var(--danger);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.beast-card__habitat {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.beast-card__body {
+  padding: 1rem;
+}
+
+.beast-card__name {
+  margin-bottom: 0.25rem;
+  color: var(--foreground);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.beast-card:hover .beast-card__name {
+  color: var(--primary);
+}
+
+.beast-card__appearance {
+  margin-bottom: 0.5rem;
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.2rem;
+}
+
+.beast-card__location {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+@media (min-width: 640px) {
+  .bestiary {
+    padding-inline: 2rem;
+  }
+  .bestiary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .bestiary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Rituals — wheel, cards and detail panel
+   ========================================================================== */
+.ritual-wheel-section {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+.ritual-wheel {
+  position: relative;
+  width: 90vw;
+  max-width: 500px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.ritual-wheel__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  border-radius: 9999px;
+}
+
+.ritual-wheel__ring--inner {
+  inset: 1.5rem;
+  border-color: color-mix(in oklab, var(--border) 20%, transparent);
+}
+
+.ritual-wheel__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ritual-wheel__center-symbol {
+  display: flex;
+  width: 6rem;
+  height: 6rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+  border-radius: 9999px;
+  background: var(--card);
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+.ritual-wheel__season {
+  position: absolute;
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%);
+}
+
+.ritual-wheel__node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--node-color);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.ritual-wheel__dot {
+  display: flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border);
+  border-radius: 9999px;
+  background: var(--card);
+  box-shadow: none;
+  color: var(--foreground);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.ritual-wheel__label {
+  max-width: 80px;
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.ritual-wheel__node:hover .ritual-wheel__dot,
+.ritual-wheel__node:focus-visible .ritual-wheel__dot,
+.ritual-wheel__node[data-active="true"] .ritual-wheel__dot {
+  border-color: var(--node-color);
+  background: color-mix(in oklab, var(--node-color) 19%, transparent);
+  box-shadow: 0 0 20px color-mix(in oklab, var(--node-color) 37%, transparent);
+  transform: scale(1.15);
+}
+
+.ritual-wheel__node:hover .ritual-wheel__label,
+.ritual-wheel__node:focus-visible .ritual-wheel__label,
+.ritual-wheel__node[data-active="true"] .ritual-wheel__label {
+  color: var(--foreground);
+}
+
+.ritual-wheel__node:focus-visible {
+  outline: 1px solid var(--primary);
+  outline-offset: 6px;
+}
+
+.ritual-wheel__hint {
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Ritual cards
+   -------------------------------------------------------------------------- */
+.ritual-list {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0 1rem 6rem;
+}
+
+.ritual-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.ritual-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  transition: border-color 0.4s ease;
+}
+
+.ritual-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+.ritual-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.ritual-card__icon {
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+.ritual-card__month {
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.ritual-card__name {
+  color: var(--foreground);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.ritual-card:hover .ritual-card__name {
+  color: var(--primary);
+}
+
+.ritual-card__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Ritual detail (injected by JS)
+   -------------------------------------------------------------------------- */
+.ritual-detail {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 0 1rem 3rem;
+}
+
+.ritual-panel {
+  padding: 2rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.ritual-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.ritual-panel__meta {
+  margin-bottom: 0.5rem;
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.ritual-panel__title {
+  color: var(--foreground);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: calc(10 / 9);
+}
+
+.ritual-panel__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-foreground);
+  line-height: 0;
+  transition: color 0.3s ease;
+}
+
+.ritual-panel__close:hover {
+  color: var(--foreground);
+}
+
+.ritual-panel__desc {
+  margin-bottom: 1.5rem;
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+.ritual-panel__actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.ritual-panel__action {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  background: color-mix(in oklab, var(--muted) 20%, transparent);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.ritual-panel__action-icon {
+  margin-top: 0.25rem;
+  color: var(--primary);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.ritual-panel__action-text {
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+}
+
+.ritual-panel__sacred {
+  padding: 1rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 20%, transparent);
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+}
+
+.ritual-panel__sacred-label {
+  margin-bottom: 0.5rem;
+  color: color-mix(in oklab, var(--primary) 60%, transparent);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.ritual-panel__sacred-text {
+  color: var(--foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .ritual-list {
+    padding-inline: 2rem;
+  }
+  .ritual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ritual-detail {
+    padding-inline: 2rem;
+  }
+  .ritual-panel__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Spells — disclaimer, list and accordion cards
+   ========================================================================== */
+.spell-disclaimer {
+  max-width: 48rem;
+  margin-inline: auto;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+}
+
+.spell-disclaimer__box {
+  padding: 1.25rem;
+  border: 1px solid color-mix(in oklab, var(--border) 40%, transparent);
+  background: color-mix(in oklab, var(--muted) 20%, transparent);
+  text-align: center;
+}
+
+.spell-disclaimer__text {
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: calc(10 / 7);
+}
+
+@media (min-width: 640px) {
+  .spell-disclaimer {
+    padding-inline: 2rem;
+  }
+}
+
+.spells {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 0 1rem 6rem;
+}
+
+.spell-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.spell-card__trigger {
+  padding: 1.5rem;
+}
+
+.spell-card__title {
+  color: var(--foreground);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.spell-card__head {
+  flex: 1 1 0%;
+  padding-right: 1rem;
+}
+
+.spell-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.spell-card__badge {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid;
+  border-radius: 0.25rem;
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.spell-card__badge--blue {
+  border-color: color-mix(in oklab, oklch(0.707 0.165 254.624) 30%, transparent);
+  background: color-mix(in oklab, oklch(0.707 0.165 254.624) 10%, transparent);
+  color: oklch(0.707 0.165 254.624);
+}
+
+.spell-card__badge--green {
+  border-color: color-mix(in oklab, oklch(0.792 0.209 151.711) 30%, transparent);
+  background: color-mix(in oklab, oklch(0.792 0.209 151.711) 10%, transparent);
+  color: oklch(0.792 0.209 151.711);
+}
+
+.spell-card__badge--orange {
+  border-color: color-mix(in oklab, oklch(0.75 0.183 55.934) 30%, transparent);
+  background: color-mix(in oklab, oklch(0.75 0.183 55.934) 10%, transparent);
+  color: oklch(0.75 0.183 55.934);
+}
+
+.spell-card__badge--pink {
+  border-color: color-mix(in oklab, oklch(0.718 0.202 349.761) 30%, transparent);
+  background: color-mix(in oklab, oklch(0.718 0.202 349.761) 10%, transparent);
+  color: oklch(0.718 0.202 349.761);
+}
+
+.spell-card__origin {
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  line-height: 1rem;
+}
+
+.spell-card__purpose {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+}
+
+.spell-card__chevron {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+}
+
+.spell-card__content {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.spell-text {
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 20%, transparent);
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--primary) 5%, transparent), color-mix(in oklab, var(--muted) 10%, transparent));
+}
+
+.spell-text__body {
+  color: var(--foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1.1rem;
+  line-height: 2;
+  text-align: center;
+  white-space: pre-wrap;
+}
+
+.spell-card__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.spell-note {
+  padding: 1rem;
+  border: 1px solid;
+}
+
+.spell-note--usage {
+  border-color: color-mix(in oklab, var(--accent) 20%, transparent);
+  background: color-mix(in oklab, var(--accent) 10%, transparent);
+}
+
+.spell-note--warning {
+  border-color: color-mix(in oklab, var(--destructive) 20%, transparent);
+  background: color-mix(in oklab, var(--destructive) 10%, transparent);
+}
+
+.spell-note__label {
+  margin-bottom: 0.5rem;
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.spell-note--usage .spell-note__label {
+  color: color-mix(in oklab, var(--accent-foreground) 60%, transparent);
+}
+
+.spell-note--warning .spell-note__label {
+  color: color-mix(in oklab, var(--destructive) 70%, transparent);
+}
+
+.spell-note__text {
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+}
+
+@media (min-width: 640px) {
+  .spells {
+    padding-inline: 2rem;
+  }
+  .spell-card__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Artifacts — ornament map, costumes and sacral objects
+   ========================================================================== */
+.ornament-section {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0 1rem 4rem;
+}
+
+.ornament-section__hint {
+  margin-bottom: 2rem;
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.ornament {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.ornament__stage {
+  position: relative;
+  min-height: 320px;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.ornament__backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg-sm, none);
+  background-position: center;
+  background-size: cover;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .ornament__backdrop {
+    background-image: var(--bg-md, var(--bg-sm, none));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ornament__backdrop {
+    background-image: var(--bg-lg, var(--bg-md, var(--bg-sm, none)));
+  }
+}
+
+.ornament__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, color-mix(in oklab, var(--card) 80%, transparent), color-mix(in oklab, var(--card) 60%, transparent));
+}
+
+.ornament__map {
+  position: relative;
+  height: 280px;
+}
+
+.ornament__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.ornament__node {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s ease;
+}
+
+.ornament__node[data-active="true"] {
+  z-index: 2;
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+.ornament__dot {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 80%, transparent);
+  color: var(--muted-foreground);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ornament__node[data-active="true"] .ornament__dot {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 20%, transparent);
+  color: var(--primary);
+  box-shadow: 0 0 16px color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+.ornament__panel-wrap {
+  display: flex;
+  width: 100%;
+  min-height: 280px;
+  align-items: center;
+}
+
+.ornament-panel {
+  width: 100%;
+}
+
+.ornament-panel__placeholder {
+  width: 100%;
+  padding: 2rem;
+  border: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  background: var(--card);
+  text-align: center;
+}
+
+.ornament-panel__placeholder-symbol {
+  margin-bottom: 1rem;
+  color: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+  font-size: 2.25rem;
+  line-height: calc(10 / 9);
+}
+
+.ornament-panel__placeholder-text {
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+}
+
+.ornament__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.ornament__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.ornament__legend-symbol {
+  color: var(--primary);
+}
+
+.ornament-panel__content {
+  width: 100%;
+  padding: 2rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
+  background: var(--card);
+  text-align: center;
+}
+
+.ornament-panel__symbol {
+  margin-bottom: 1rem;
+  color: var(--primary);
+  font-size: 3.75rem;
+  line-height: 1;
+  text-shadow: 0 0 20px color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+.ornament-panel__title {
+  margin-bottom: 0.75rem;
+  color: var(--foreground);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ornament-panel__meaning {
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+/* --------------------------------------------------------------------------
+   Costumes
+   -------------------------------------------------------------------------- */
+.costumes {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0 1rem 4rem;
+}
+
+.costume-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.accordion--costume {
+  cursor: pointer;
+}
+
+.accordion--costume[data-open="true"] {
+  border-color: color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+.costume-card__trigger {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.costume-card__icon {
+  font-size: 2.25rem;
+  line-height: calc(10 / 9);
+}
+
+.costume-card__titles {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.costume-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.costume-card__name {
+  color: var(--foreground);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+}
+
+.costume-card__region {
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.costume-card__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.costume-card__content {
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+}
+
+.costume-card__desc {
+  margin-bottom: 1rem;
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.costume-card__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.costume-card__detail {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+  background: color-mix(in oklab, var(--muted) 30%, transparent);
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Sacral objects
+   -------------------------------------------------------------------------- */
+.sacral {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0 1rem 6rem;
+}
+
+.sacral-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.sacral-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: border-color 0.4s ease;
+}
+
+.sacral-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 30%, transparent);
+}
+
+.sacral-card__icon {
+  margin-bottom: 1rem;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.sacral-card__era {
+  margin-bottom: 0.25rem;
+  color: color-mix(in oklab, var(--primary) 50%, transparent);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.sacral-card__name {
+  margin-bottom: 0.75rem;
+  color: var(--foreground);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sacral-card__desc {
+  margin-bottom: 1rem;
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+.sacral-card__found {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.sacral-card__pin {
+  color: var(--primary);
+}
+
+.sacral-card__found-text {
+  font-family: Cinzel, ui-serif, Georgia, serif;
+}
+
+@media (min-width: 640px) {
+  .ornament-section,
+.costumes,
+.sacral {
+    padding-inline: 2rem;
+  }
+  .costume-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sacral-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ornament {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Modals — god and bestiary detail dialogs (injected by JS)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: color-mix(in oklab, var(--background) 85%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: modal-fade 0.22s ease;
+}
+
+.modal {
+  width: 100%;
+  max-width: 42rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  background: var(--card);
+  animation: modal-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal__media {
+  position: relative;
+  height: 42rem;
+  overflow: hidden;
+}
+
+.modal__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.modal__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal__media-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--card), color-mix(in oklab, var(--card) 30%, transparent), transparent);
+}
+
+.modal__media-fade--beast {
+  background: linear-gradient(to top, var(--card), transparent);
+}
+
+.modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.modal__close:hover {
+  color: var(--foreground);
+}
+
+.modal__caption {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1rem;
+  left: 1.5rem;
+}
+
+.modal__caption--left {
+  right: auto;
+}
+
+.modal__badges {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal__danger {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--danger) 40%, transparent);
+  border-radius: 0.25rem;
+  background: color-mix(in oklab, var(--danger) 10%, transparent);
+  color: var(--danger);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.modal__danger--emerald {
+  --danger: oklch(0.765 0.177 163.223);
+}
+
+.modal__danger--amber {
+  --danger: oklch(0.828 0.189 84.429);
+}
+
+.modal__danger--red {
+  --danger: oklch(0.704 0.191 22.216);
+}
+
+.modal__habitat-badge {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.modal__domain {
+  margin-bottom: 0.5rem;
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.modal__title {
+  color: var(--foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: calc(10 / 9);
+}
+
+.modal__body {
+  padding: 1.5rem;
+}
+
+.modal__desc {
+  margin-bottom: 1.5rem;
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+.modal__attributes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal__attribute {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+}
+
+.modal__bullet {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.modal__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+}
+
+.modal__fact--wide {
+  grid-column: span 2;
+}
+
+.modal__fact-label {
+  margin-bottom: 0.25rem;
+  color: var(--muted-foreground);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.modal__fact-value {
+  color: var(--foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+}
+
+.modal__appearance {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 2px solid color-mix(in oklab, var(--primary) 40%, transparent);
+  background: color-mix(in oklab, var(--primary) 5%, transparent);
+}
+
+.modal__appearance-label {
+  margin-bottom: 0.25rem;
+  color: color-mix(in oklab, var(--primary) 60%, transparent);
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.modal__appearance-text {
+  color: var(--muted-foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.5rem;
+}
+
+.modal__traits {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal__trait {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  background: color-mix(in oklab, var(--muted) 15%, transparent);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+}
+
+.modal__trait-bullet {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--primary);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.modal__avert {
+  padding: 1.25rem;
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+  background: color-mix(in oklab, var(--accent) 15%, transparent);
+}
+
+.modal__avert-text {
+  color: var(--foreground);
+  font-family: "Crimson Text", ui-serif, Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+.modal__habitat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: calc(10 / 7);
+}
+
+.modal__habitat-value {
+  font-family: Cinzel, ui-serif, Georgia, serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+@media (min-width: 640px) {
+  .modal__title {
+    font-size: 3rem;
+    line-height: 1;
+  }
+  .modal__body {
+    padding: 0.5rem 1.5rem 1.5rem;
+  }
+  .modal__attributes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .modal__traits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+.modal {
+    animation: none !important;
+  }
+}

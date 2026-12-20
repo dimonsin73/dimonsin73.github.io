@@ -1,0 +1,108 @@
+//- ==========================================================================
+//- Переиспользуемые фрагменты разметки
+//- ==========================================================================
+
+//- Разделитель с подписью («Вышэйшыя Багі», «Тэкст замовы» и т. п.)
+//- label — текст; extraClass — модификатор ширины; tag — уровень заголовка.
+mixin divider(label, extraClass, tag)
+  if tag == 'h4'
+    h4(class="divider #{extraClass}")
+      div.divider__line
+      span.divider__label= label
+      div(class="divider__line divider__line--right")
+  else
+    h2(class="divider #{extraClass}")
+      div.divider__line
+      span.divider__label= label
+      div(class="divider__line divider__line--right")
+
+//- Декоративные руны-рамки вокруг подзаголовков.
+//- Цвет наследуется от родительского текста.
+mixin runePair(text)
+  span.rune-mark(aria-hidden="true") ᚛
+  = " " + text + " "
+  span.rune-mark(aria-hidden="true") ᚜
+
+//- Шапка внутренней страницы
+//- bgImage — путь к картинке или None; modifier — модификатор страницы
+//- (page-hero--pantheon и т. п.); descModifier — модификатор описания.
+mixin pageHero(eyebrow, title, description, bgImage, modifier, descModifier)
+  div(class="page-hero #{modifier or ''}")
+    if bgImage
+      div(
+        class="page-hero__bg"
+        style="--bg-sm: url('/#{imageVariant(bgImage, 'sm')}'); --bg-md: url('/#{imageVariant(bgImage, 'md')}'); --bg-lg: url('/#{imageVariant(bgImage, 'lg')}');"
+      )
+    div.page-hero__overlay
+    div.page-hero__content
+      p.page-hero__eyebrow
+        +runePair(eyebrow)
+      h1.page-hero__title= title
+      p(class="page-hero__desc #{descModifier or ''}")= description
+
+//- Кнопки фильтра. filters — [{id,label}], group — имя группы для JS;
+//- size — "lg" для крупных кнопок; extra — дополнительные модификаторы.
+mixin filterBar(filters, group, size, extra)
+  div(
+    class="filter-bar #{'filter-bar--lg' if size == 'lg' else ''} #{extra or ''}"
+  )
+    each f in filters
+      button(
+        type="button"
+        data-filter-group=group
+        data-filter=f.id
+        aria-pressed=("true" if f.id == "all" else "false")
+        class="filter-bar__button"
+      )= f.label
+
+//- Иконка закрытия (кнопки закрытия модальных окон)
+mixin iconClose(size="18")
+  svg(
+    class="icon-close"
+    xmlns="http://www.w3.org/2000/svg"
+    width=size
+    height=size
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  )
+    path(d="M18 6 6 18")
+    path(d="m6 6 12 12")
+
+//- Карточка бога
+mixin godCard(god)
+  div(
+    class="god-card reveal"
+    role="button"
+    tabindex="0"
+    data-modal="god"
+    data-id=god.id
+  )
+    div.god-card__media
+      picture.god-card__picture
+        source(media="(min-width: 1024px)" srcset=imageVariant(god.image, 'lg'))
+        source(media="(min-width: 640px)" srcset=imageVariant(god.image, 'md'))
+        img(
+          class="god-card__image"
+          src=imageVariant(god.image, 'sm')
+          alt=god.name
+          loading="lazy"
+          width="600"
+          height="400"
+        )
+      div.god-card__media-fade
+
+    div.god-card__body
+      p.god-card__domain= god.domainShort
+      h3.god-card__name= god.name
+      p.god-card__desc= god.description
+      div.god-card__tags
+        each attr in god.attributes[:2]
+          span.god-card__tag= attr
+      span.god-card__more
+        | Даведацца больш →

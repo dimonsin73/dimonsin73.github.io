@@ -1,0 +1,6 @@
+# Залежнасці для зборкі статычнага сайта (build.py)
+# Усталяванне: pip install -r requirements.txt
+pypugjs==7.0.0
+Jinja2==3.1.6
+libsass==0.23.0
+Pillow==13.0.0  # scripts/convert_images.py

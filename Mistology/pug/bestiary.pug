@@ -1,0 +1,52 @@
+extends layout.pug
+include partials/mixins.pug
+
+block content
+  +pageHero(data.eyebrow, data.title, data.description, data.background, "page-hero--bestiary", "page-hero__desc--relaxed")
+
+  //- Легенда небяспекі
+  div.beast-legend
+    each legend in data.legend
+      div.beast-legend__item
+        div(class="beast-legend__dot beast-legend__dot--#{legend.color}")
+        | Небяспека: #{legend.label}
+
+  +filterBar(data.filters, "bestiary", "sm", "")
+
+  section.bestiary
+    h2.sr-only Спіс істот бестыярыя
+    div(
+      id="bestiary-grid"
+      data-filter-target="bestiary"
+      class="bestiary-grid"
+    )
+      each c in data['items']
+        div(
+          class="beast-card beast-card--#{c.dangerColor} reveal"
+          role="button"
+          tabindex="0"
+          data-modal="best"
+          data-id=c.id
+          data-filter-item=c.category
+        )
+          div.beast-card__media
+            picture.beast-card__picture
+              source(media="(min-width: 1024px)" srcset=imageVariant(c.image, 'lg'))
+              source(media="(min-width: 640px)" srcset=imageVariant(c.image, 'md'))
+              img(
+                class="beast-card__image"
+                src=imageVariant(c.image, 'sm')
+                alt=c.name
+                loading="lazy"
+                width="600"
+                height="400"
+              )
+            div.beast-card__media-fade
+            div.beast-card__danger= c.danger
+            div.beast-card__habitat= c.habitatLabel
+          div.beast-card__body
+            h3.beast-card__name= c.name
+            p.beast-card__appearance= c.appearance
+            div.beast-card__location
+              span(aria-hidden="true") 📍
+              | #{c.habitat}

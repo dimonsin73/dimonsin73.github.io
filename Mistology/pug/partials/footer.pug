@@ -1,0 +1,17 @@
+footer.site-footer
+  div.container.container--wide
+    div.site-footer__top
+      div.site-footer__brand-wrap
+        div.site-footer__brand
+          span(class="rune-mark rune-mark--brand" aria-hidden="true") ᚛
+          span.site-footer__brand-name= site.brand
+        p.site-footer__tagline= site.tagline
+      nav(class="site-footer__nav" aria-label="Навігацыя ў падвале")
+        each item in site.nav
+          if item.id != "home"
+            a(href=item.href class="site-footer__link")= item.label
+    div.site-footer__bottom
+      p
+        span.rune-mark(aria-hidden="true") ᚜
+        = " " + site.copyright + " "
+        span.rune-mark(aria-hidden="true") ᚛

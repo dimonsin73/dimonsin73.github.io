@@ -1,0 +1,11 @@
+extends layout.pug
+include partials/mixins.pug
+
+block content
+  +pageHero(data.eyebrow, data.title, data.description, data.background, "page-hero--pantheon", "page-hero__desc--relaxed")
+
+  section.pantheon
+    div.pantheon__group
+      div.pantheon-grid.pantheon-grid--3
+        each god in data['items']
+          +godCard(god)

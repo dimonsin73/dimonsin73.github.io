@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Міфічная Беларусь — main stylesheet
+   --------------------------------------------------------------------------
+   Сборка: python build.py  (libsass компилирует этот файл в css/main.css)
+   Архитектура: BEM-классы + CSS custom properties из _tokens.scss.
+   ========================================================================== */
+
+@import "fonts";
+@import "tokens";
+@import "base";
+@import "layout";
+@import "components";
+@import "header";
+@import "footer";
+@import "home";
+@import "pantheon";
+@import "bestiary";
+@import "rituals";
+@import "spells";
+@import "artifacts";
+@import "modal";

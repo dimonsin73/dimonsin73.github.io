@@ -1,0 +1,338 @@
+/* ==========================================================================
+   Rituals — wheel, cards and detail panel
+   ========================================================================== */
+
+.ritual-wheel-section {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+.ritual-wheel {
+  position: relative;
+  width: 90vw;
+  max-width: 500px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.ritual-wheel__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  border-radius: 9999px;
+}
+
+.ritual-wheel__ring--inner {
+  inset: 1.5rem;
+  border-color: color-mix(in oklab, var(--border) 20%, transparent);
+}
+
+.ritual-wheel__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ritual-wheel__center-symbol {
+  display: flex;
+  width: 6rem;
+  height: 6rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+  border-radius: 9999px;
+  background: var(--card);
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+.ritual-wheel__season {
+  position: absolute;
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%);
+}
+
+.ritual-wheel__node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--node-color);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.ritual-wheel__dot {
+  display: flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border);
+  border-radius: 9999px;
+  background: var(--card);
+  box-shadow: none;
+  color: var(--foreground);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ritual-wheel__label {
+  max-width: 80px;
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.ritual-wheel__node:hover .ritual-wheel__dot,
+.ritual-wheel__node:focus-visible .ritual-wheel__dot,
+.ritual-wheel__node[data-active="true"] .ritual-wheel__dot {
+  border-color: var(--node-color);
+  background: color-mix(in oklab, var(--node-color) 19%, transparent);
+  box-shadow: 0 0 20px color-mix(in oklab, var(--node-color) 37%, transparent);
+  transform: scale(1.15);
+}
+
+.ritual-wheel__node:hover .ritual-wheel__label,
+.ritual-wheel__node:focus-visible .ritual-wheel__label,
+.ritual-wheel__node[data-active="true"] .ritual-wheel__label {
+  color: var(--foreground);
+}
+
+.ritual-wheel__node:focus-visible {
+  outline: 1px solid var(--primary);
+  outline-offset: 6px;
+}
+
+.ritual-wheel__hint {
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Ritual cards
+   -------------------------------------------------------------------------- */
+.ritual-list {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0 1rem 6rem;
+}
+
+.ritual-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.ritual-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  transition: border-color 0.4s ease;
+}
+
+.ritual-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+.ritual-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.ritual-card__icon {
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+.ritual-card__month {
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.ritual-card__name {
+  color: var(--foreground);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.ritual-card:hover .ritual-card__name {
+  color: var(--primary);
+}
+
+.ritual-card__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Ritual detail (injected by JS)
+   -------------------------------------------------------------------------- */
+.ritual-detail {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 0 1rem 3rem;
+}
+
+.ritual-panel {
+  padding: 2rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.ritual-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.ritual-panel__meta {
+  margin-bottom: 0.5rem;
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.ritual-panel__title {
+  color: var(--foreground);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: calc(10 / 9);
+}
+
+.ritual-panel__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-foreground);
+  line-height: 0;
+  transition: color 0.3s ease;
+}
+
+.ritual-panel__close:hover {
+  color: var(--foreground);
+}
+
+.ritual-panel__desc {
+  margin-bottom: 1.5rem;
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+.ritual-panel__actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.ritual-panel__action {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  background: color-mix(in oklab, var(--muted) 20%, transparent);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.ritual-panel__action-icon {
+  margin-top: 0.25rem;
+  color: var(--primary);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.ritual-panel__action-text {
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+}
+
+.ritual-panel__sacred {
+  padding: 1rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 20%, transparent);
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+}
+
+.ritual-panel__sacred-label {
+  margin-bottom: 0.5rem;
+  color: color-mix(in oklab, var(--primary) 60%, transparent);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.ritual-panel__sacred-text {
+  color: var(--foreground);
+  font-family: $font-body;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .ritual-list {
+    padding-inline: 2rem;
+  }
+
+  .ritual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ritual-detail {
+    padding-inline: 2rem;
+  }
+
+  .ritual-panel__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

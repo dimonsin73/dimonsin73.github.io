@@ -1,0 +1,76 @@
+extends layout.pug
+include partials/mixins.pug
+
+block content
+  //- ======================================================================
+  //- Герой
+  //- ======================================================================
+  section.home-hero
+    div.home-hero__bg(
+      style="--bg-sm: url('/#{imageVariant('images/backgrounds/bg-home.webp', 'sm')}'); --bg-md: url('/#{imageVariant('images/backgrounds/bg-home.webp', 'md')}'); --bg-lg: url('/#{imageVariant('images/backgrounds/bg-home.webp', 'lg')}');"
+    )
+    div.home-hero__overlay
+    div.home-hero__fade-bottom
+    div.home-hero__fade-top
+
+    div(id="hero-embers" class="home-hero__embers" aria-hidden="true")
+
+    div.home-hero__content
+      div.home-hero__fire(aria-hidden="true")
+        div.home-hero__glow
+        div(class="home-hero__flame home-hero__flame--1")
+        div(class="home-hero__flame home-hero__flame--2")
+        div(class="home-hero__flame home-hero__flame--3")
+        div.home-hero__fire-base
+
+      div(class="home-hero__intro fade-up" style="animation-delay: .05s")
+        p.home-hero__eyebrow
+          +runePair(site.home.eyebrow)
+        h1.home-hero__title
+          | #{site.home.titleTop}
+          br
+          span.home-hero__title-accent= site.home.titleAccent
+
+      p(
+        class="home-hero__desc fade-up"
+        style="animation-delay: .18s"
+      )= site.home.description
+
+      div(class="home-hero__actions fade-up" style="animation-delay: .32s")
+        a(href=site.home.primaryCta.href class="button button--primary")= site.home.primaryCta.label
+        a(href=site.home.secondaryCta.href class="button button--ghost")= site.home.secondaryCta.label
+
+    div(class="home-hero__scroll fade-up" style="animation-delay: .6s")
+      span.home-hero__scroll-hint= site.home.scrollHint
+      div.home-hero__scroll-line
+
+  //- ======================================================================
+  //- О проекте
+  //- ======================================================================
+  section.about
+    div.reveal
+      p.about__eyebrow
+        +runePair(site.home.about.eyebrow)
+      h2.about__title= site.home.about.title
+      each paragraph in site.home.about.paragraphs
+        p.about__text= paragraph
+
+  +divider(site.home.sectionsLabel, "divider--narrow")
+
+  //- ======================================================================
+  //- Раздзелы
+  //- ======================================================================
+  section.sections
+    div.sections__grid
+      each s in site.home.sections
+        div.reveal
+          a(href=s.href class="section-card")
+            div.section-card__glow
+            div.section-card__content
+              div(class="section-card__icon" aria-hidden="true")= s.icon
+              p.section-card__subtitle= s.subtitle
+              h3.section-card__title= s.title
+              p.section-card__desc= s.desc
+              div.section-card__more
+                span.section-card__more-text Даведацца больш
+                span(class="section-card__more-arrow" aria-hidden="true") →

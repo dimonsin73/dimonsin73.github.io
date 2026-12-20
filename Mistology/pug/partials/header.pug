@@ -1,0 +1,39 @@
+header(id="site-header" class="site-header")
+  div.site-header__inner
+    a(href="index.html" class="site-header__brand")
+      span(class="rune-mark rune-mark--brand" aria-hidden="true") ᚛
+      span.site-header__name= site.brand
+
+    nav(class="site-header__nav" aria-label="Галоўная навігацыя")
+      each item in site.nav
+        a(
+          href=item.href
+          class="site-header__link#{' site-header__link--active' if item.id == active else ''}"
+          aria-current=("page" if item.id == active else None)
+        )= item.label
+
+    button(
+      id="menu-toggle"
+      type="button"
+      class="site-header__toggle"
+      aria-label="Адкрыць меню"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    )
+      svg(id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="site-header__icon site-header__icon--open" aria-hidden="true")
+        path(d="M4 5h16")
+        path(d="M4 12h16")
+        path(d="M4 19h16")
+      svg(id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="site-header__icon site-header__icon--close" aria-hidden="true")
+        path(d="M18 6 6 18")
+        path(d="m6 6 12 12")
+
+  div.site-header__mobile-wrap
+    div(id="mobile-nav" class="site-header__mobile")
+      nav(class="site-header__mobile-nav" aria-label="Мабільная навігацыя")
+        each item in site.nav
+          a(
+            href=item.href
+            class="site-header__mobile-link#{' site-header__mobile-link--active' if item.id == active else ''}"
+            aria-current=("page" if item.id == active else None)
+          )= item.label

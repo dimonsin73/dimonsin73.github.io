@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Pantheon — god cards
+   ========================================================================== */
+
+.pantheon {
+  padding-bottom: 0;
+}
+
+.pantheon__group {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  padding-bottom: 6rem;
+}
+
+.pantheon-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.god-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  transition: border-color 0.5s ease;
+}
+
+.god-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+.god-card__media {
+  position: relative;
+  height: 16rem;
+  overflow: hidden;
+}
+
+.god-card__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.god-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.god-card:hover .god-card__image {
+  transform: scale(1.05);
+}
+
+.god-card__media-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--card),
+    color-mix(in oklab, var(--card) 20%, transparent),
+    transparent
+  );
+}
+
+.god-card__body {
+  position: relative;
+  padding: 1.25rem;
+}
+
+.god-card__domain {
+  margin-bottom: 0.25rem;
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.god-card__name {
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2rem;
+  transition: color 0.3s ease;
+}
+
+.god-card:hover .god-card__name {
+  color: var(--primary);
+}
+
+.god-card__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  color: var(--muted-foreground);
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: calc(10 / 7);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.god-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.god-card__tag {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+  background: color-mix(in oklab, var(--muted) 20%, transparent);
+  color: var(--muted-foreground);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.god-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--primary);
+  font-family: $font-display;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  transition: color 0.3s ease;
+}
+
+.god-card:hover .god-card__more {
+  color: var(--primary);
+}
+
+@media (min-width: 640px) {
+  .pantheon__group {
+    padding-inline: 2rem;
+  }
+
+  .pantheon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .pantheon-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pantheon-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

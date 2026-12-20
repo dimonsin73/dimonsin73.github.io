@@ -1,0 +1,38 @@
+doctype html
+html(lang=site.lang class="dark" style="color-scheme: dark;")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= page.title
+    meta(name="description" content=page.description)
+    meta(name="theme-color" content="#0a0d12")
+    meta(name="color-scheme" content="dark")
+    meta(property="og:title" content=page.title)
+    meta(property="og:description" content=page.description)
+    meta(property="og:type" content="website")
+    meta(property="og:locale" content="be_BY")
+    meta(property="og:site_name" content=site.brand)
+
+    link(rel="preload" href="fonts/cinzel-700-latin.woff2" as="font" type="font/woff2" crossorigin)
+    link(rel="preload" href="fonts/crimson-400-latin.woff2" as="font" type="font/woff2" crossorigin)
+    link(rel="stylesheet" href="css/main.css")
+    noscript
+      style.
+        .reveal { opacity: 1 !important; transform: none !important; }
+        .accordion__body { grid-template-rows: 1fr !important; }
+
+  body(data-page=active)
+    div.site
+      include partials/header.pug
+      main.site__main
+        block content
+      include partials/footer.pug
+
+    script(src="js/data.js" defer)
+    script(src="js/app.js" defer)
+    script(src="js/filters.js" defer)
+    script(src="js/modals.js" defer)
+    script(src="js/rituals.js" defer)
+    script(src="js/spells.js" defer)
+    script(src="js/artifacts.js" defer)
+    script(src="js/home.js" defer)
