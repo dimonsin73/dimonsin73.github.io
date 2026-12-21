@@ -1017,7 +1017,8 @@ body[data-modal-open="true"] {
 .home-hero {
   position: relative;
   display: flex;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100svh;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -1207,15 +1208,12 @@ body[data-modal-open="true"] {
 }
 
 .home-hero__scroll {
-  position: absolute;
-  bottom: 4rem;
-  left: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
+  margin-top: 1.5rem;
   color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
-  transform: translateX(-50%);
 }
 
 .home-hero__scroll-hint {
@@ -1239,7 +1237,11 @@ body[data-modal-open="true"] {
     padding-bottom: 0;
   }
   .home-hero__scroll {
+    position: absolute;
     bottom: 2rem;
+    left: 50%;
+    margin-top: 0;
+    transform: translateX(-50%);
   }
   .home-hero__fire {
     width: 8rem;
