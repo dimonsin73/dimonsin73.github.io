@@ -1022,6 +1022,8 @@ body[data-modal-open="true"] {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  /* Запас снизу под панель браузера на мобильных. */
+  padding-bottom: 4rem;
 }
 
 .home-hero__bg {
@@ -1206,7 +1208,7 @@ body[data-modal-open="true"] {
 
 .home-hero__scroll {
   position: absolute;
-  bottom: 2rem;
+  bottom: 4rem;
   left: 50%;
   display: flex;
   flex-direction: column;
@@ -1233,6 +1235,12 @@ body[data-modal-open="true"] {
 }
 
 @media (min-width: 640px) {
+  .home-hero {
+    padding-bottom: 0;
+  }
+  .home-hero__scroll {
+    bottom: 2rem;
+  }
   .home-hero__fire {
     width: 8rem;
     height: 14rem;
@@ -3108,7 +3116,7 @@ body[data-modal-open="true"] {
 }
 
 .modal__avert {
-  padding: 1.25rem;
+  padding: 0 1.25rem;
   border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
   background: color-mix(in oklab, var(--accent) 15%, transparent);
 }
