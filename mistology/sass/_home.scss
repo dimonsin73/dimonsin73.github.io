@@ -291,6 +291,116 @@
 }
 
 /* --------------------------------------------------------------------------
+   Hero stones
+   -------------------------------------------------------------------------- */
+.hero-stones {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3rem;
+  min-height: 40vh;
+  padding: 0 1rem 2rem;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    var(--background),
+    color-mix(in oklab, var(--muted) 10%, transparent),
+    var(--background)
+  );
+}
+
+.hero-stones__fog {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      120% 40% at 30% 80%,
+      oklch(0.55 0.04 240 / 0.08) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      160% 60% at 50% 80%,
+      oklch(0.55 0.04 240 / 0.08) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      200% 80% at 70% 80%,
+      oklch(0.55 0.04 240 / 0.08) 0%,
+      transparent 70%
+    );
+}
+
+.hero-stones__stone {
+  position: relative;
+  width: 3rem;
+  height: var(--stone-height, 10rem);
+  border: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  border-radius: var(
+    --stone-radius,
+    45% 55% 40% 60% / 55% 45% 60% 40%
+  );
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--muted) 30%, transparent),
+    color-mix(in oklab, var(--muted) 10%, transparent)
+  );
+  box-shadow: inset 0 0 1rem color-mix(in oklab, var(--background) 60%, transparent);
+  rotate: var(--stone-rotate, 0deg);
+}
+
+.hero-stones__ornament {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  display: flex;
+  width: 2rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transform: translateX(-50%);
+}
+
+.hero-stones__ornament-line {
+  width: 1.5rem;
+  height: 0.5rem;
+  border-top: 2px solid color-mix(in oklab, var(--primary) 40%, transparent);
+  border-radius: 9999px;
+}
+
+.hero-stones__ornament-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hero-stones__ornament-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--primary) 50%, transparent);
+  box-shadow: 0 0 6px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+.hero-stones__glow {
+  position: absolute;
+  bottom: -0.5rem;
+  left: 50%;
+  width: 5rem;
+  height: 1rem;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  filter: blur(12px);
+  transform: translateX(-50%);
+}
+
+@media (min-width: 640px) {
+  .hero-stones__stone {
+    width: 4rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
    About
    -------------------------------------------------------------------------- */
 .about {

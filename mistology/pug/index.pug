@@ -7,7 +7,7 @@ block content
   //- ======================================================================
   section.home-hero
     div.home-hero__bg(
-      style="--bg-sm: url('/#{imageVariant('images/backgrounds/bg-home.webp', 'sm')}'); --bg-md: url('/#{imageVariant('images/backgrounds/bg-home.webp', 'md')}'); --bg-lg: url('/#{imageVariant('images/backgrounds/bg-home.webp', 'lg')}');"
+      style="--bg-sm: url('../#{imageVariant('images/backgrounds/bg-home.webp', 'sm')}'); --bg-md: url('../#{imageVariant('images/backgrounds/bg-home.webp', 'md')}'); --bg-lg: url('../#{imageVariant('images/backgrounds/bg-home.webp', 'lg')}');"
     )
     div.home-hero__overlay
     div.home-hero__fade-bottom
@@ -43,6 +43,23 @@ block content
     div(class="home-hero__scroll fade-up" style="animation-delay: .6s")
       span.home-hero__scroll-hint= site.home.scrollHint
       div.home-hero__scroll-line
+
+  //- ======================================================================
+  //- Три каменя пад Брамай
+  //- ======================================================================
+  section.hero-stones(aria-hidden="true")
+    div.hero-stones__fog
+    each stone in site.home.runeStones
+      div(
+        class="hero-stones__stone reveal"
+        style="--stone-height: #{stone.height}; --reveal-delay: #{stone.delay}s; --stone-radius: #{stone.radius}; --stone-rotate: #{stone.rotate}"
+      )
+        div.hero-stones__ornament
+          div.hero-stones__ornament-line
+          div.hero-stones__ornament-dots
+            span.hero-stones__ornament-dot
+            span.hero-stones__ornament-dot
+        div.hero-stones__glow
 
   //- ======================================================================
   //- О проекте

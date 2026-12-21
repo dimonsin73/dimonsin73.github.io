@@ -97,7 +97,7 @@
 .god-card__desc {
   display: -webkit-box;
   overflow: hidden;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
   color: var(--muted-foreground);
   font-family: $font-body;
   font-size: 1rem;
@@ -106,21 +106,13 @@
   -webkit-line-clamp: 2;
 }
 
-.god-card__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin-bottom: 0.75rem;
-}
-
-.god-card__tag {
-  padding: 0.125rem 0.5rem;
-  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
-  background: color-mix(in oklab, var(--muted) 20%, transparent);
-  color: var(--muted-foreground);
-  font-family: $font-display;
-  font-size: 0.75rem;
-  line-height: 1rem;
+.god-card__symbol {
+  margin-bottom: 1rem;
+  color: var(--foreground);
+  font-family: $font-body;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
 }
 
 .god-card__more {

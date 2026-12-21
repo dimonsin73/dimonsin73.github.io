@@ -31,7 +31,7 @@ mixin pageHero(eyebrow, title, description, bgImage, modifier, descModifier)
     if bgImage
       div(
         class="page-hero__bg"
-        style="--bg-sm: url('/#{imageVariant(bgImage, 'sm')}'); --bg-md: url('/#{imageVariant(bgImage, 'md')}'); --bg-lg: url('/#{imageVariant(bgImage, 'lg')}');"
+        style="--bg-sm: url('../#{imageVariant(bgImage, 'sm')}'); --bg-md: url('../#{imageVariant(bgImage, 'md')}'); --bg-lg: url('../#{imageVariant(bgImage, 'lg')}');"
       )
     div.page-hero__overlay
     div.page-hero__content
@@ -101,8 +101,6 @@ mixin godCard(god)
       p.god-card__domain= god.domainShort
       h3.god-card__name= god.name
       p.god-card__desc= god.description
-      div.god-card__tags
-        each attr in god.attributes[:2]
-          span.god-card__tag= attr
+      p.god-card__symbol= god.symbol
       span.god-card__more
         | Даведацца больш →

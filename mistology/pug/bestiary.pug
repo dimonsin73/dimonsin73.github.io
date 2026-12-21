@@ -46,7 +46,9 @@ block content
             div.beast-card__habitat= c.habitatLabel
           div.beast-card__body
             h3.beast-card__name= c.name
-            p.beast-card__appearance= c.appearance
-            div.beast-card__location
-              span(aria-hidden="true") 📍
-              | #{c.habitat}
+            p.beast-card__desc= c.description
+            div.beast-card__place
+              span.beast-card__place-icon(aria-hidden="true") 📍
+              span.beast-card__place-text= c.habitat
+            span.beast-card__more
+              | Даведацца больш →

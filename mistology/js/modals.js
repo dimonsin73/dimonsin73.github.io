@@ -44,6 +44,11 @@
 
   var godLabels = (data.pantheon && data.pantheon.modallabels) || {};
   var beastLabels = (data.bestiary && data.bestiary.modallabels) || {};
+  var dangerColors = {
+    emerald: "oklch(0.765 0.177 163.223)",
+    amber: "oklch(0.828 0.189 84.429)",
+    red: "oklch(0.704 0.191 22.216)"
+  };
 
   var activeOverlay = null;
   var lastFocus = null;
@@ -136,7 +141,9 @@
       .map(function (trait) {
         return (
           '<div class="modal__trait">' +
-          '<span class="modal__trait-bullet" aria-hidden="true">◆</span>' +
+          '<span class="modal__trait-bullet" style="color:' +
+          esc(dangerColors[color] || "var(--primary)") +
+          '" aria-hidden="true">◆</span>' +
           esc(trait) +
           "</div>"
         );

@@ -167,6 +167,8 @@ python3 build.py
 1. Рэндэрыць `pug/*.pug` з данымі `data/*.json` → шэсць `.html` у корані.
 2. Кампілюе `sass/main.scss` → `css/main.css`.
 3. Генеруе `js/data.js` (дадзеныя для мадалак і інтэрактыву).
+4. Рыхуе `images/og-image.webp` (1200×630) для соцсетак.
+5. Піша `robots.txt` і `sitemap.xml`.
 
 `css/main.css` цалкам генеруецца з `sass/` — не рэдагуйце яго ўручную.
 
@@ -193,10 +195,33 @@ python3 build.py
 іх па тых жа брэйкпойнтах. Павінна быць тры копіі для кожнай карцінкі, што
 згадваецца ў даных; інакш браўзер возьме бліжэйшую наяўную.
 
+Пуці ў гэтых пераменных пачынаюцца з `../images/...`: `url()` у CSS-пераменнай
+разрашаецца адносна `css/main.css`, а не HTML. Дзякуючы гэтаму фоны працуюць
+і ў корані дамена, і на падпуці (напрыклад, GitHub Pages `/mistology/`).
+Не замяняйце іх на `/images/...` — на падпуце такі шлях вядзе на іншы сайт.
+
 Стылі пабудаваныя на BEM-класах (`block__element--modifier`), утылітарных
 класаў Tailwind няма. Станы інтэрактыву трымаюцца на атрыбутах, а не на
 наборах класаў: `data-scrolled`, `data-menu-open`, `data-open`, `data-active`,
 `aria-pressed`, `body[data-modal-open="true"]`.
+
+### Тэхнічнае SEO
+
+Адрас сайта для `canonical`, `og:url`, `robots.txt` і `sitemap.xml` зададзены
+у `build.py` канстантай `SITE_URL` (па змаўчанні
+`https://dimonsin73.github.io/mistology`). Пры пераносе на іншы дамен ці
+падпуць перадайце яго праз асяроддзе:
+
+```bash
+SITE_URL=https://example.com/project python3 build.py
+```
+
+У `<head>` кожнай старонкі ёсць `canonical`, `hreflang`, `og:*`, Twitter Card
+і JSON-LD (`WebSite` + `WebPage`). Абложка для соцсетак — `images/og-image.webp`
+(1200×630, генеруецца з фона галоўнай); фавикон — `favicon.svg`.
+
+Пры змене адраса сайта або даданні старонкі перасоберце праект і заліце
+новыя `sitemap.xml` і `robots.txt` разам з HTML.
 
 ## Як змяніць тэму
 
@@ -215,6 +240,9 @@ css/
 js/
 images/
 fonts/
+favicon.svg
+robots.txt
+sitemap.xml
 ```
 
 `pug/`, `sass/`, `data/`, `build.py`, `scripts/`, `requirements.txt`,
