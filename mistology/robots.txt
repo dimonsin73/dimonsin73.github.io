@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dimonsin73.github.io/mistology/sitemap.xml
+Sitemap: https://mistology.by/sitemap.xml

@@ -6,10 +6,23 @@ footer.site-footer
           span(class="rune-mark rune-mark--brand" aria-hidden="true") ᚛
           span.site-footer__brand-name= site.brand
         p.site-footer__tagline= site.tagline
-      nav(class="site-footer__nav" aria-label="Навігацыя ў падвале")
-        each item in site.nav
-          if item.id != "home"
-            a(href=item.href class="site-footer__link")= item.label
+      div.site-footer__links
+        nav(class="site-footer__nav" aria-label="Навігацыя ў падвале")
+          each item in site.nav
+            if item.id != "home"
+              a(href=item.href class="site-footer__link")= item.label
+        nav(class="site-footer__social" aria-label="Падтрымка праекта")
+          each link in site.social
+            a(href=link.href class="site-footer__social-link" target="_blank" rel="noopener noreferrer" aria-label=link.label title=link.label)
+              if link.id == 'telegram'
+                svg(class="site-footer__social-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false")
+                  path(d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z")
+              else
+                if link.id == 'boosty'
+                  svg(class="site-footer__social-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false")
+                    path(d="M2.661 14.337 6.801 0h6.362L11.88 4.444l-.038.077-3.378 11.733h3.15c-1.321 3.289-2.35 5.867-3.086 7.733-5.816-.063-7.442-4.228-6.02-9.155M8.554 24l7.67-11.035h-3.25l2.83-7.073c4.852.508 7.137 4.33 5.791 8.952C20.16 19.81 14.344 24 8.68 24h-.127z")
+                else
+                  span.site-footer__social-fallback= link.label
     div.site-footer__bottom
       p
         span.rune-mark(aria-hidden="true") ᚜

@@ -27,7 +27,7 @@ block content
         p.home-hero__eyebrow
           +runePair(site.home.eyebrow)
         h1.home-hero__title
-          | #{site.home.titleTop}
+          | #{site.home.titleTop} 
           br
           span.home-hero__title-accent= site.home.titleAccent
 
@@ -91,3 +91,18 @@ block content
               div.section-card__more
                 span.section-card__more-text Даведацца больш
                 span(class="section-card__more-arrow" aria-hidden="true") →
+
+  +divider(site.home.support.eyebrow, "divider--narrow")
+
+  section.support
+    div.support__inner.reveal
+      h2.support__title= site.home.support.title
+      p.support__desc= site.home.support.description
+      div.support__links
+        each link in site.home.support.links
+          a(href=link.href class="support-link" target="_blank" rel="noopener noreferrer")
+            span(class="support-link__icon" aria-hidden="true")= link.icon
+            span.support-link__body
+              span.support-link__label= link.label
+              span.support-link__desc= link.desc
+            span(class="support-link__arrow" aria-hidden="true") →
